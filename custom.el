@@ -25,9 +25,8 @@
  '(css-indent-offset 2)
  '(csv-separators '("," "\11" ";"))
  '(cursor-in-non-selected-windows nil)
- '(custom-enabled-themes '(dop))
- '(custom-safe-themes
-   '("44290675d3a05837259290807e977e419a9806791a4b8803c8c5cad66bbec456"))
+ '(custom-enabled-themes)
+ '(custom-safe-themes)
  '(custom-theme-directory "~/.emacs.d/themes/")
  '(debug-on-error nil)
  '(delete-by-moving-to-trash t)
