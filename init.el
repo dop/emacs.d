@@ -487,9 +487,7 @@ rendering."
 
 (use-package foxglove-themes
   :vc (:url "https://gitlab.com/vegasharmon/foxglove-themes"
-            :rev "f7a8e5c73964b2961993516399e3247e24fabca5")
-  :config
-  (load-theme 'foxglove :no-confirm))
+            :rev "f7a8e5c73964b2961993516399e3247e24fabca5"))
 
 (load "~/work/config.el" 'noerror)
 (load "~/work/utils.el" 'noerror)
