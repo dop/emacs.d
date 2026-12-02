@@ -20,13 +20,18 @@
 
 ;;; Code:
 
+(defvar-local go-run-custom-command nil
+  "Customized go run command that is stored for subsequent runs.")
+
 (defun go-run (edit-args)
   "Run current file with 'go run'."
   (interactive "P")
   (let ((async-shell-command-buffer 'confirm-kill-process)
-        (cmd (format "go run -race %s" (buffer-file-name))))
+        (cmd (or go-run-custom-command
+                 (format "go run -race %s" (buffer-file-name)))))
     (when edit-args
-      (setq cmd (read-from-minibuffer "Command: " cmd)))
+      (setq cmd (read-from-minibuffer "Command: " cmd)
+            go-run-custom-command cmd))
     (basic-save-buffer)
     (async-shell-command cmd)))
 
