@@ -55,7 +55,9 @@
            "+=" "|=" "*=" "&=" "?=" "^=" "%="
            "?." "<>" "</>" "/>"
            "/**" "//"
-           "**" "||" "&&")))
+           "**" "||" "&&"
+           "|-"
+           )))
     (ligature-set-ligatures 'js-base-mode js-ligatures)
     (ligature-set-ligatures 'typescript-ts-base-mode js-ligatures)))
 
