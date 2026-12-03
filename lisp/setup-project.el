@@ -166,14 +166,6 @@
 
   (add-hook 'project-find-functions #'project-dir-locals-project))
 
-;; bazel project
-(with-eval-after-load "project"
-  (defun project-bazel-project (dir)
-    (when-let* ((root (locate-dominating-file dir "BUILD.bazel")))
-      (cons 'bazel root)))
-
-  (add-hook 'project-find-functions #'project-bazel-project))
-
 ;; Makefile project
 (with-eval-after-load "project"
   (defun project-makefile-project (dir)
@@ -192,6 +184,22 @@
           (scripts (match-string 1))))))
 
   (add-hook 'project-find-functions #'project-makefile-project))
+
+;; bazel project
+(with-eval-after-load "project"
+  (defun project-bazel-project (dir)
+    (when-let* ((root (locate-dominating-file dir "BUILD.bazel")))
+      (cons 'bazel root)))
+
+  (add-hook 'project-find-functions #'project-bazel-project))
+
+;; deps.edn project
+(with-eval-after-load "project"
+  (defun project-deps-edn-project (dir)
+    (when-let* ((root (locate-dominating-file dir "deps.edn")))
+      (cons 'envrc root)))
+
+  (add-hook 'project-find-functions #'project-deps-edn-project))
 
 ;; NPM project
 (with-eval-after-load "project"
